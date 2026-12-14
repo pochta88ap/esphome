@@ -466,7 +466,8 @@ namespace micradar {
                     case CMD_TRACK_INFORMATION_QUERY:
                     {
                         if( moving_target_ ==0 ) break;
-                        uint16_t px, py, d;
+                        uint16_t px, py;
+                        int16_t dist;
                         float angle = 0, vel = 0;
                         uint64_t time_delta;
                       
@@ -486,20 +487,20 @@ namespace micradar {
                                 buffer_data_[10 + pos *TRACK_DATA_LENGTH]);
                             targets_[pos].y = two_byte_to_signed_int(buffer_data_[11 + pos * TRACK_DATA_LENGTH], 
                                 buffer_data_[12 + pos * TRACK_DATA_LENGTH]);
-                            d = sqrtf( targets_[pos].x * targets_[pos].x + targets_[pos].y * targets_[pos].y );
+                            dist = sqrtf( targets_[pos].x * targets_[pos].x + targets_[pos].y * targets_[pos].y );
                              
                             targets_[pos].height = two_byte_to_signed_int(buffer_data_[13 + pos *TRACK_DATA_LENGTH],
                                 buffer_data_[14 + pos * TRACK_DATA_LENGTH]);
                           
                             time_delta = time - targets_[pos].time_us;
                             targets_[pos].time_us = time;
-                            vel =  10000.0L * ( static_cast<float>(targets_[pos].distance) - static_cast<float>(d) ) / time_delta;
+                            vel =  10000.0L * ( static_cast<float>(targets_[pos].distance) - static_cast<float>(dist) ) / time_delta;
                             targets_[pos].velocity = vel;
                             
                             angle = atan2f(static_cast<float>(-targets_[pos].x), static_cast<float>(targets_[pos].y)) * (180.0f / std::numbers::pi_v<float>);
                             //two_byte_to_signed_int(buffer_data_[15 + pos *TRACK_DATA_LENGTH], 
                             //    buffer_data_[16 + pos * TRACK_DATA_LENGTH]);
-                            targets_[pos].distance = d;
+                            targets_[pos].distance = dist;
                             SAFE_PUBLISH_SENSOR(this->x_coord_sensors_[targets_[pos].index-1], targets_[pos].x);
                             SAFE_PUBLISH_SENSOR(this->y_coord_sensors_[targets_[pos].index-1], targets_[pos].y);
                             SAFE_PUBLISH_SENSOR(this->dist_sensors_[targets_[pos].index-1], targets_[pos].distance);
