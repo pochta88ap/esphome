@@ -69,7 +69,7 @@ CONFIG_SCHEMA = CONFIG_SCHEMA.extend(
                                 "value": "last",
                             }
                         },
-                        {"throttle_with_priority": cv.TimePeriod(milliseconds=1000)}
+                        {"throttle_with_priority": cv.TimePeriod(milliseconds=100)}
                     ],
                     icon=ICON_MOTION_SENSOR,
                     unit_of_measurement=UNIT_CENTIMETER,
@@ -83,7 +83,7 @@ CONFIG_SCHEMA = CONFIG_SCHEMA.extend(
                                 "value": "last",
                             }
                         },
-                        {"throttle_with_priority": cv.TimePeriod(milliseconds=1000)}
+                        {"throttle_with_priority": cv.TimePeriod(milliseconds=100)}
                     ],
                     icon=ICON_MOTION_SENSOR,
                     unit_of_measurement=UNIT_CENTIMETER,
@@ -97,7 +97,7 @@ CONFIG_SCHEMA = CONFIG_SCHEMA.extend(
                                 "value": "last",
                             }
                         },
-                        {"throttle_with_priority": cv.TimePeriod(milliseconds=1000)}
+                        {"throttle_with_priority": cv.TimePeriod(milliseconds=100)}
                     ],
                     icon=ICON_MOTION_SENSOR,
                     unit_of_measurement=UNIT_CENTIMETER,
@@ -111,7 +111,7 @@ CONFIG_SCHEMA = CONFIG_SCHEMA.extend(
                                 "value": "last",
                             }
                         },
-                        {"throttle_with_priority": cv.TimePeriod(milliseconds=1000)}
+                        {"throttle_with_priority": cv.TimePeriod(milliseconds=100)}
                     ],
                     icon=ICON_MOTION_SENSOR,
                     unit_of_measurement=UNIT_METER_PER_SECOND,
@@ -125,7 +125,7 @@ CONFIG_SCHEMA = CONFIG_SCHEMA.extend(
                                 "value": "last",
                             }
                         },
-                        {"throttle_with_priority": cv.TimePeriod(milliseconds=1000)}
+                        {"throttle_with_priority": cv.TimePeriod(milliseconds=100)}
                     ],
                     icon=ICON_MOTION_SENSOR,
                     unit_of_measurement=UNIT_DEGREES,
