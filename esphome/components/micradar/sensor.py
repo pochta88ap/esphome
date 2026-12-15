@@ -97,7 +97,7 @@ CONFIG_SCHEMA = CONFIG_SCHEMA.extend(
                                 "value": "last",
                             }
                         },
-                        {"throttle_with_priority": cv.TimePeriod(milliseconds=100)}
+                        {"throttle_with_priority": cv.TimePeriod(milliseconds=20)}
                     ],
                     icon=ICON_MOTION_SENSOR,
                     unit_of_measurement=UNIT_CENTIMETER,
@@ -111,7 +111,7 @@ CONFIG_SCHEMA = CONFIG_SCHEMA.extend(
                                 "value": "last",
                             }
                         },
-                        {"throttle_with_priority": cv.TimePeriod(milliseconds=100)}
+                        {"throttle_with_priority": cv.TimePeriod(milliseconds=20)}
                     ],
                     icon=ICON_MOTION_SENSOR,
                     unit_of_measurement=UNIT_METER_PER_SECOND,
@@ -125,7 +125,7 @@ CONFIG_SCHEMA = CONFIG_SCHEMA.extend(
                                 "value": "last",
                             }
                         },
-                        {"throttle_with_priority": cv.TimePeriod(milliseconds=100)}
+                        {"throttle_with_priority": cv.TimePeriod(milliseconds=20)}
                     ],
                     icon=ICON_MOTION_SENSOR,
                     unit_of_measurement=UNIT_DEGREES,
